@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f6f7f9;          /* light gray */
+  --surface: #ffffff;
+  --ink: #101830;          /* navy 950 */
+  --ink-soft: #5b6478;
+  --line: #e4e7ee;
+  --accent: #23355f;       /* navy 800 */
+  --accent-strong: #1b2745;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* Signature element: scoreboard-style stat blocks */
+.stat-block {
+  @apply rounded-lg border border-[var(--line)] bg-white px-4 py-3;
+}
+.stat-block .stat-value {
+  @apply font-mono text-2xl font-semibold tracking-tight text-navy-900;
+}
+.stat-block .stat-label {
+  @apply mt-1 text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--ink-soft)];
+}
+
+.card {
+  @apply rounded-xl border border-[var(--line)] bg-white;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-lg bg-navy-800 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-navy-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-500;
+}
+.btn-secondary {
+  @apply inline-flex items-center justify-center rounded-lg border border-[var(--line)] bg-white px-4 py-2 text-sm font-medium text-navy-900 transition-colors hover:bg-navy-50;
+}
+.input {
+  @apply w-full rounded-lg border border-[var(--line)] bg-white px-3 py-2 text-sm text-navy-950 placeholder:text-slate-400 focus:border-navy-400 focus:outline-none focus:ring-2 focus:ring-navy-100;
+}
+.label {
+  @apply mb-1 block text-xs font-medium uppercase tracking-wide text-[var(--ink-soft)];
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* Print: PDF recruiting resume */
+@media print {
+  body { background: white; }
+  .no-print { display: none !important; }
+  .print-page { box-shadow: none !important; border: none !important; }
+}
